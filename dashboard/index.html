@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNMINTED — Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">◉</span> UNMINTED <span class="sub">Token Launch Radar</span></div>
+  <div class="snap" id="snapLine"></div>
+</header>
+<main>
+  <section class="hero">
+    <h1 id="heroClaim"></h1>
+    <p class="heroSub" id="heroSub"></p>
+    <div class="kpis" id="kpis"></div>
+  </section>
+  <section class="account" id="account"></section>
+  <section class="warn" id="warn"></section>
+  <nav class="tabs" id="tabs">
+    <button data-view="board" class="on">Board</button>
+    <button data-view="farm">Farm</button>
+    <button data-view="portfolio">Portfolio</button>
+    <button data-view="compare">Compare</button>
+    <button data-view="model">Model</button>
+    <button data-view="live">Live tokens</button>
+  </nav>
+  <section id="view-board" class="view">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search a protocol…" aria-label="Search">
+      <select id="fCat" aria-label="Category"><option value="">All categories</option></select>
+      <select id="fChain" aria-label="Chain"><option value="">All chains</option></select>
+      <select id="fVerdict" aria-label="Verdict"><option value="">All verdicts</option><option>FARM</option><option>MARGINAL</option><option>THIN</option><option>SKIP</option></select>
+      <div class="tiers" id="tiers">
+        <button data-tier="all" class="on">All</button>
+        <button data-tier="watch">Watchlist</button>
+        <button data-tier="early">Early</button>
+        <button data-tier="farm">Farm</button>
+      </div>
+    </div>
+    <div class="meta" id="boardMeta"></div>
+    <table class="board" id="boardTable">
+      <thead><tr>
+        <th data-sort="rank">#</th><th data-sort="name">Protocol</th><th data-sort="tvl_usd">TVL</th>
+        <th data-sort="change_7d">7D</th><th data-sort="age_days">No-token age</th>
+        <th data-sort="odds">Token odds</th><th data-sort="implied_value_usd">Implied value</th>
+        <th data-sort="net_per_hour">Net / hour</th><th data-sort="verdict">Verdict</th><th></th>
+      </tr></thead>
+      <tbody id="boardBody"></tbody>
+    </table>
+  </section>
+  <section id="view-detail" class="view hidden">
+    <button class="back" id="backBtn">← Back to the board</button>
+    <div id="detail"></div>
+  </section>
+  <section id="view-farm" class="view hidden">
+    <p class="lead" id="farmLead"></p>
+    <table class="board" id="farmTable">
+      <thead><tr><th>#</th><th>Protocol</th><th>TVL</th><th>Implied value</th><th>Ticket (D*)</th><th>Net</th><th>Net / hour</th><th>Verdict</th><th></th></tr></thead>
+      <tbody id="farmBody"></tbody>
+    </table>
+  </section>
+  <section id="view-portfolio" class="view hidden">
+    <p class="lead">A farm is a portfolio, not a list. Tell it a budget and the hours you will spend, and it picks the rows that pay best, spread across categories and chains.</p>
+    <div class="controls">
+      <label>Budget $ <input id="pfBudget" type="number" value="10000" min="1000" step="500"></label>
+      <label>Hours <input id="pfHours" type="number" value="10" min="2" step="1"></label>
+      <button id="pfBuild" class="btn">Build my portfolio</button>
+    </div>
+    <div id="pfOut"></div>
+  </section>
+  <section id="view-compare" class="view hidden">
+    <p class="lead">Pick up to three protocols from the board and compare them side by side.</p>
+    <div class="controls"><select id="cmpA" aria-label="First protocol"></select><select id="cmpB" aria-label="Second protocol"></select><select id="cmpC" aria-label="Third protocol"></select></div>
+    <div id="cmpOut"></div>
+  </section>
+  <section id="view-model" class="view hidden"><div id="modelView"></div></section>
+  <section id="view-live" class="view hidden">
+    <p class="lead">Protocols whose token already trades, by market cap. They are the market's own values — and the comps the value model is fitted on. They are never ranked as pre-token.</p>
+    <table class="board" id="liveTable">
+      <thead><tr><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>Market cap</th><th>7D</th></tr></thead>
+      <tbody id="liveBody"></tbody>
+    </table>
+  </section>
+  <footer id="foot"></footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
